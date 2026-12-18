@@ -6,11 +6,11 @@
 <title>Caro-Kann Trainer</title>
 <meta name="description" content="Master the Caro-Kann Defence: every main line from the Lichess masters database, Stockfish evaluations, spaced-repetition drills, famous master games and typical plans.">
 <meta name="theme-color" content="#16241a">
-<meta name="build" content="2026-12-18.1">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="build" content="2026-12-18.5">
+<link rel="apple-touch-icon" href="icons/ck-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="ck-icon.svg" type="image/svg+xml">
 <style>
 :root{color-scheme:dark;--bg:#14301f;--card:#1c3f2a;--card2:#24503a;--line:rgba(243,236,217,.14);--ink:#f3ecd9;--mute:#b7c4b2;--acc:#f2b632;--accd:#a87a14;--ok:#7cf0b0;--bad:#ff6b4a;--lt:#efe6cf;--dk:#78a06f;--wbar:#f2efe6;--bbar:#1a1714}
 @font-face{font-family:'Archivo';font-weight:500 900;font-display:swap;src:url(fonts/archivo-latin.woff2) format('woff2')}
@@ -203,7 +203,7 @@ body.home #home{flex:1;display:flex;flex-direction:column;justify-content:center
 .ts{display:none}
 details.note summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:13px}
 details.note[open] summary{margin-bottom:4px}
-@media(max-width:560px){#play .panel .navrow label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#play .panel .navrow select{flex:1 1 0;min-width:0}#gSearch{min-width:0!important;flex:1 1 0!important}#gLine{max-width:44%}.tl{display:none}.ts{display:inline}.navrow{gap:5px}.navrow .ghost{padding:7px 9px}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-2px;padding:0 2px 2px}.chips::-webkit-scrollbar{display:none}html[lang=es] .navrow .ghost{padding:7px 7px;font-size:14px}.chip{flex:none;white-space:nowrap}.navrow .big{padding:9px 14px;font-size:15px}.panel{padding:12px}}
+@media(max-width:560px){#play .panel .navrow label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#play .panel .navrow select{flex:1 1 0;min-width:0}#gSearch{min-width:0!important;flex:1 1 0!important}#gLine{max-width:44%}.tl{display:none}.ts{display:inline}.navrow{gap:5px}.navrow .ghost{padding:7px 9px}html[lang=es] .navrow .ghost{padding:7px 7px;font-size:14px}.chip{flex:none;white-space:nowrap}.navrow .big{padding:9px 14px;font-size:15px}.panel{padding:12px}}
 @media(max-width:859px) and (min-height:540px){
  body:not(.home) .app{height:100vh;height:100dvh;display:flex;flex-direction:column;padding-bottom:max(8px,env(safe-area-inset-bottom));overflow:hidden}
  body:not(.home) header.top{margin-bottom:8px;flex:none}
@@ -236,6 +236,15 @@ details.note[open] summary{margin-bottom:4px}
 @media(max-height:740px){.hm{padding-top:58px;gap:8px}.tag,.foot .cred{display:none}.playBtn{min-height:56px;font-size:27px}}
 @media (max-width:430px){.tile.sm b{font-size:13.5px!important;line-height:1.12}.tile.sm{padding-left:6px!important;padding-right:6px!important}}
 @media (max-height:600px){.hm{gap:5px!important;padding-top:50px!important}.hstats{margin-bottom:0}}
+/* home: squeeze step by step until it fits the window (set by homeFit) */
+body.home.fit1 .hm{gap:5px!important;padding-top:48px!important;padding-bottom:6px!important}
+body.home.fit1 .foot{display:none}
+body.home.fit2 .brand .logo{width:52px!important;height:52px!important;border-radius:14px!important}
+body.home.fit2 .brand .ttl{font-size:25px!important}
+body.home.fit2 .playBtn{min-height:50px!important;font-size:26px!important}
+body.home.fit2 .row{padding:5px 12px!important}
+body.home.fit3 .tiles .tile em{display:none}
+body.home.fit3 .tile{min-height:0!important;padding-top:6px!important;padding-bottom:6px!important}
 </style>
 </head>
 <body>
@@ -257,7 +266,7 @@ details.note[open] summary{margin-bottom:4px}
   <section id="home">
     <div class="topbar"><div class="grp"><button class="ib" id="hSound" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></button><button class="ib" id="hSet" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div><div class="grp"><button class="ib lng" id="hSync" hidden><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.2 9.1 4.5 4.5 0 0 0 7 18z"/></svg><span id="hSyncTxt">Sign in</span></button><button class="ib" id="hInstall" aria-label="Install app" hidden><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></button><button class="ib lng" id="hLang"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span id="hLangTxt"></span></button></div></div>
     <div class="hm">
-      <div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><clipPath id="lgc"><rect width="120" height="120" rx="22"/></clipPath></defs><g clip-path="url(#lgc)"><rect x="0" y="0" width="30" height="30" fill="#efe6cf"/><rect x="0" y="30" width="30" height="30" fill="#78a06f"/><rect x="0" y="60" width="30" height="30" fill="#efe6cf"/><rect x="0" y="90" width="30" height="30" fill="#78a06f"/><rect x="30" y="0" width="30" height="30" fill="#78a06f"/><rect x="30" y="30" width="30" height="30" fill="#efe6cf"/><rect x="30" y="60" width="30" height="30" fill="#78a06f"/><rect x="30" y="90" width="30" height="30" fill="#efe6cf"/><rect x="60" y="0" width="30" height="30" fill="#efe6cf"/><rect x="60" y="30" width="30" height="30" fill="#78a06f"/><rect x="60" y="60" width="30" height="30" fill="#efe6cf"/><rect x="60" y="90" width="30" height="30" fill="#78a06f"/><rect x="90" y="0" width="30" height="30" fill="#78a06f"/><rect x="90" y="30" width="30" height="30" fill="#efe6cf"/><rect x="90" y="60" width="30" height="30" fill="#78a06f"/><rect x="90" y="90" width="30" height="30" fill="#efe6cf"/><g transform="translate(20 18) scale(.8)"><path d="M31 71c1 3-1 4-4 6h46c-3-2-5-3-4-6z" fill="#fff7e0" stroke="#1d1a16" stroke-width="4" stroke-linejoin="round"/><path d="M22 36L33 62L36 32L45 59L50 28L55 59L64 32L67 62L78 36L71 71H29z" fill="#fff7e0" stroke="#1d1a16" stroke-width="4" stroke-linejoin="round"/><g fill="#f2b632" stroke="#1d1a16" stroke-width="3"><circle cx="22" cy="33" r="5"/><circle cx="36" cy="29" r="5"/><circle cx="50" cy="25" r="5"/><circle cx="64" cy="29" r="5"/><circle cx="78" cy="33" r="5"/></g></g><path d="M45 105 L75 75" stroke="#ff5a36" stroke-width="6" stroke-linecap="round" opacity=".0"/></g></svg></div>
+      <div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><clipPath id="lgc"><rect width="120" height="120" rx="22"/></clipPath></defs><g clip-path="url(#lgc)"><rect x="0" y="0" width="30" height="30" fill="#22303b"/><rect x="30" y="0" width="30" height="30" fill="#3a5266"/><rect x="60" y="0" width="30" height="30" fill="#22303b"/><rect x="90" y="0" width="30" height="30" fill="#3a5266"/><rect x="0" y="30" width="30" height="30" fill="#3a5266"/><rect x="30" y="30" width="30" height="30" fill="#22303b"/><rect x="60" y="30" width="30" height="30" fill="#3a5266"/><rect x="90" y="30" width="30" height="30" fill="#22303b"/><rect x="0" y="60" width="30" height="30" fill="#22303b"/><rect x="30" y="60" width="30" height="30" fill="#3a5266"/><rect x="60" y="60" width="30" height="30" fill="#22303b"/><rect x="90" y="60" width="30" height="30" fill="#3a5266"/><rect x="0" y="90" width="30" height="30" fill="#3a5266"/><rect x="30" y="90" width="30" height="30" fill="#22303b"/><rect x="60" y="90" width="30" height="30" fill="#3a5266"/><rect x="90" y="90" width="30" height="30" fill="#22303b"/><path d="M60 14 L95 27 V58 C95 82 79 98 60 107 C41 98 25 82 25 58 V27 Z" fill="#efe6cf" stroke="#f2b632" stroke-width="4" stroke-linejoin="round"/><g fill="#1d1a16"><circle cx="60" cy="43" r="10.5"/><path d="M49 55h22l-3.5 6.5c5.5 6 8.5 13.5 9.5 21.5H43c1-8 4-15.5 9.5-21.5z"/><rect x="39" y="84" width="42" height="8" rx="2.5"/></g></g></svg></div>
       <h1 class="ttl"><span>Caro</span><b>Kann</b></h1></div>
       <div class="stripe"></div>
       <p class="tag">Learn 1.e4 c6 like a master.</p>
@@ -412,7 +421,7 @@ details.note[open] summary{margin-bottom:4px}
   <section id="plans" hidden>
     <div class="split">
       <div><div class="bwrap"><div class="evbar" id="pEvbar"><i></i></div><div class="boardbox"><div class="board" id="pBoard"></div><svg class="arrows" id="pArrows" viewBox="0 0 8 8"></svg></div></div>
-        <div class="navrow"><button class="ghost" id="pStart">⏮</button><button class="ghost" id="pBack">‹</button><button class="ghost" id="pFwd">›</button><button class="ghost" id="pEnd">⏭</button><span class="sp"></span><button class="ghost" id="pExplore" aria-label="Open in Explore"><span class="tl">Open in Explore</span><span class="ts">Explore</span></button><button class="ghost" id="pPlay" aria-label="Play from here"><span class="tl">Play from here</span><span class="ts">Play</span></button></div>
+        <div class="navrow"><button class="ghost" id="pStart">⏮</button><button class="ghost" id="pBack">‹</button><button class="ghost" id="pFwd">›</button><button class="ghost" id="pEnd">⏭</button><span class="sp"></span><button class="ghost" id="pExplore" aria-label="Open in Explore"><span class="tl">Open in Explore</span><span class="ts">Explore</span></button><button class="ghost" id="pDrill" aria-label="Drill from here"><span class="tl">Drill from here</span><span class="ts">Drill</span></button><button class="ghost" id="pPlay" aria-label="Play from here"><span class="tl">Play from here</span><span class="ts">Play</span></button></div>
       </div>
       <div class="panel lesson">
         <div class="chips" id="pChips"></div>
@@ -432,9 +441,9 @@ d.textContent=(/^es/i.test(navigator.language||'')?'La app no pudo arrancar en e
 window.addEventListener('error',function(e){if(!window.QG_OK&&e.message)window.QG_ERR(e.message)});
 window.addEventListener('load',function(){setTimeout(function(){if(!window.QG_OK)window.QG_ERR('startup did not finish')},4000)});
 </script>
-<script src="config.js?b=2026-12-18.1"></script>
+<script src="config.js?b=2026-12-18.5"></script>
 <script src="js/chess.js"></script>
-<script src="js/es.js?b=2026-12-18.1"></script>
+<script src="js/es.js?b=2026-12-18.5"></script>
 <script>
 'use strict';
 const {Pos,START,sq,name,uci}=Chess;
@@ -542,7 +551,10 @@ function chipShow(q){const c=$(q),o=c&&c.querySelector('.chip.on');if(o)setTimeo
 const SCREENS=['home','explore','drill','games','plans','play','settings','mine'];
 let depth=0; // history steps pushed since home
 function push(st){history.pushState(st,'');depth++}
-function show(s,fromBack){if(!fromBack&&s!=='home'&&s!==cur)push({s});SCREENS.forEach(x=>$('#'+x).hidden=x!==s);document.body.classList.toggle('home',s==='home');$('#title').textContent=tr(({explore:'Explore',drill:'Drill',games:'Master games',plans:'Plans & traps',play:'Play Stockfish',settings:'Settings',mine:'My games'})[s]||'');$('#homeBtn').hidden=s==='home';window.scrollTo(0,0);cur=s;if(s==='home')renderHome()}
+let WAKE=null;
+function wakeSet(on){try{if(on&&!WAKE&&navigator.wakeLock&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(l=>{WAKE=l;l.addEventListener('release',()=>{if(WAKE===l)WAKE=null})}).catch(()=>{});else if(!on&&WAKE){WAKE.release();WAKE=null}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wakeSet(['drill','play','games','explore','plans'].includes(cur))});
+function show(s,fromBack){wakeSet(['drill','play','games','explore','plans'].includes(s));if(s!=='home')document.body.classList.remove('fit1','fit2','fit3');if(!fromBack&&s!=='home'&&s!==cur)push({s});SCREENS.forEach(x=>$('#'+x).hidden=x!==s);document.body.classList.toggle('home',s==='home');$('#title').textContent=tr(({explore:'Explore',drill:'Drill',games:'Master games',plans:'Plans & traps',play:'Play Stockfish',settings:'Settings',mine:'My games'})[s]||'');$('#homeBtn').hidden=s==='home';window.scrollTo(0,0);cur=s;if(s==='home')renderHome()}
 let cur='home';
 let goingHome=false;
 // Home always ends on the home screen: show it now, then drop the screens this visit added to the history
@@ -633,11 +645,13 @@ function drillTargets(){
     if(myTurn(k)){if(goodMoves(k).length)out.push(k);for(const m of goodMoves(k))q.push(m.to)}else for(const m of oppMoves(k))q.push(m.to)}
   return out;
 }
+// the line a position or game belongs to: Caro-Kann variations by their own name, other openings by family
+function lineOf(name){name=name||'Other';const p=name.split(': ');if(p[0]!=='Caro-Kann Defense')return p[0];const v=(p[1]||'').split(',')[0];return v||'Caro-Kann Defense'}
 function startPoints(){
   // named lines with enough games to drill, newest name along the main paths
   const pts=[{k:null,label:"Whole Caro-Kann"}],names=new Set();
   const ord=Object.values(T).filter(n=>n.name&&n.n>=400&&n.ply>=2&&n.ply<=12).sort((a,b)=>b.n-a.n);
-  for(const n of ord){const parts=n.name.split(': '),base=parts[0]==='Caro-Kann Defense'?(parts[1]?'Caro-Kann Defense: '+parts[1].split(',')[0]:''):parts[0];if(!base||names.has(base))continue;names.add(base);pts.push({k:Object.keys(T).find(k=>T[k]===n),label:base.replace(/^Caro-Kann Defense: /,'')})}
+  for(const n of ord){const base=lineOf(n.name);if(base==='Caro-Kann Defense'||names.has(base))continue;names.add(base);pts.push({k:Object.keys(T).find(k=>T[k]===n),label:base})}
   return pts.slice(0,14);
 }
 function dChips(){
@@ -737,7 +751,7 @@ function mineDrill(side){ // practise every position where you left the book wit
 $('#dRetry').onclick=()=>newLine(D.startKey,D.oppSeq.slice());
 function dTricky(){ // the positions you miss most, as White or Black
   const rows=Object.entries(S.cards).filter(([k,c])=>T[k]&&myTurn(k)&&c.n-c.ok>0).sort((a,b)=>(b[1].n-b[1].ok)-(a[1].n-a[1].ok)||a[1].b-b[1].b).slice(0,4);
-  $('#dTricky').innerHTML=rows.length?'<div class="sub" style="margin:6px 0 4px">'+tr('Your trickiest positions')+'</div><div class="chips">'+rows.map(([k,c])=>{const p=pathTo(k);return `<button class="chip" data-k="${esc(k)}" title="${esc(p?sL(lineText(p)):'')}">${esc(p?sL(lineText(p).split(' ').slice(-2).join(' ')):'?')} · ${tr('missed {0}',c.n-c.ok)}</button>`}).join('')+'</div>':'';
+  $('#dTricky').innerHTML=rows.length?'<div class="sub" style="margin:6px 0 4px">'+tr('Your trickiest positions')+'</div><div class="chips">'+rows.map(([k,c])=>{const p=pathTo(k);return `<button class="chip" data-k="${esc(k)}" title="${esc(p?sL(lineText(p)):'')}">${esc(!p?'?':p.length?sL(lineText(p).split(' ').slice(-2).join(' ')):tr('Start position'))} · ${tr('missed {0}',c.n-c.ok)}</button>`}).join('')+'</div>':'';
   $('#dTricky').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const k=b.dataset.k,p=pathTo(k);if(!p)return;newLine(gambitKey());D.path=p;D.pos=new Pos();for(const u of p)D.pos=D.pos.playUci(u);D.key=D.pos.key();dStep()});
 }
 $('#tDrill').onclick=()=>{show('drill');D.sess=D.sess||[0,0];dChips();newLine()};
@@ -750,10 +764,10 @@ function gameRow(g){
   return `<button class="grow" data-id="${esc(g.id)}"><span><b>${esc(g.w)}</b>${g.we?' <small>'+esc(g.we)+'</small>':''} – <b>${esc(g.b)}</b>${g.be?' <small>'+esc(g.be)+'</small>':''}<br><small>${esc([g.event,(g.date||'').slice(0,4),ON(g.name)].filter(Boolean).join(' · '))}</small></span><span class="res">${esc(res)}</span></button>`;
 }
 function wireRows(el,ply){el.querySelectorAll('.grow').forEach(b=>b.onclick=()=>{const g=GAMES.find(x=>x.id===b.dataset.id);if(g){show('games');openGame(g,ply||0)}else window.open('https://lichess.org/'+b.dataset.id,'_blank','noopener')})}
-function gLines(){const c={};for(const g of GAMES){const b=(g.name||'Other').split(':')[0];c[b]=(c[b]||0)+1}return Object.entries(c).sort((a,b)=>b[1]-a[1])}
+function gLines(){const c={};for(const g of GAMES){const b=lineOf(g.name);c[b]=(c[b]||0)+1}return Object.entries(c).sort((a,b)=>b[1]-a[1])}
 function gListRender(){
   const q=$('#gSearch').value.toLowerCase().trim(),line=$('#gLine').value;
-  const rows=GAMES.filter(g=>(!line||(g.name||'Other').split(':')[0]===line)&&(!q||[g.w,g.b,g.event,g.date,g.name,ON(g.name)].join(' ').toLowerCase().includes(q)))
+  const rows=GAMES.filter(g=>(!line||lineOf(g.name)===line)&&(!q||[g.w,g.b,g.event,g.date,g.name,ON(g.name)].join(' ').toLowerCase().includes(q)))
     .sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   const last=!q&&!line&&GAMES.find(g=>g.id===S.lastGame);
   $('#gRows').innerHTML=(last?'<div class="sub" style="margin:2px 0">'+tr('Last opened')+'</div>'+gameRow(last)+'<div class="sub" style="margin:8px 0 2px">'+tr('All games')+'</div>':'')+(rows.map(gameRow).join('')||'<span class="sub">'+tr('No games match.')+'</span>');wireRows($('#gRows'));
@@ -851,6 +865,7 @@ function pAt(i){if(i===P.i+1&&P.i<P.moves.length)sndFor(P.pos[P.i],P.moves[P.i])
 }
 $('#pStart').onclick=()=>pAt(0);$('#pBack').onclick=()=>pAt(P.i-1);$('#pFwd').onclick=()=>pAt(P.i+1);$('#pEnd').onclick=()=>pAt(P.moves.length);
 $('#pPlay').onclick=()=>{const path=P.moves.slice(0,P.i);GM.herePath=path;$('#gFromHere').hidden=false;$('#gFrom').value='here';show('play');ENG.start();gHere()};
+$('#pDrill').onclick=()=>{let q=new Pos();for(const u of P.moves.slice(0,P.i))q=q.playUci(u);const k=q.key();if(!T[k]){alert(tr('Drilling works inside the masters book; go back to a position with master moves.'));return}S.drillFrom=k;save();show('drill');D.sess=D.sess||[0,0];dChips();newLine(k)};
 $('#pExplore').onclick=()=>{show('explore');xb.flip(S.side==='b');xGo(P.moves.slice(0,P.i))};
 $('#tPlans').onclick=()=>{show('plans');pOpen(P.l)};
 
@@ -1021,6 +1036,7 @@ document.addEventListener('keydown',e=>{if((e.target.closest&&e.target.closest('
   e.preventDefault();$(k==='ArrowLeft'?a[0]:a[1]).click()});
 document.addEventListener('keydown',e=>{if((e.target.closest&&e.target.closest('input,select,textarea'))||e.ctrlKey||e.metaKey||e.altKey)return;
   if(e.key==='Escape'&&cur!=='home'){e.preventDefault();$('#homeBtn').click();return}
+  if(cur==='drill'&&(e.key==='r'||e.key==='s')){e.preventDefault();$(e.key==='r'?'#dRetry':'#dShow').click();return}
   if(cur==='drill'){if(e.key==='Enter'||e.key==='n'){e.preventDefault();$('#dNext').click()}else if(e.key==='h')$('#dHint').click()}});
 
 // ---------- my games (Lichess and Chess.com) ----------
@@ -1105,7 +1121,7 @@ function mRender(){
   const G=S.mine.games;{const a=S.mine.at;$('#mWhen').textContent=a?tr('Last fetched {0}. Fetch again to add new games.',new Date(a).toLocaleString(LANG,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})):'';$('#mFetch').textContent=tr(a?'Fetch new games':'Fetch games')}$('#mLi').value=S.mine.li||'';$('#mCc').value=S.mine.cc||'';
   if(!G.length){$('#mSum').innerHTML='';$('#mRows').innerHTML=S.mine.fetched?'<span class="sub">'+tr('No Caro-Kann games in these games yet.')+'</span>':'';return}
   const rec=G.reduce((a,g)=>(a[g.res]++,a),{w:0,d:0,l:0});
-  const by={};for(const g of G){const b=g.name.split(':')[0];const x=by[b]||(by[b]={n:0,w:0,d:0,l:0,dev:0});x.n++;x[g.res]++;if(g.dev)x.dev++}
+  const by={};for(const g of G){const b=lineOf(g.name);const x=by[b]||(by[b]={n:0,w:0,d:0,l:0,dev:0});x.n++;x[g.res]++;if(g.dev)x.dev++}
   const dv={};for(const g of G)if(g.dev){const x=dv[g.dev.k]||(dv[g.dev.k]={n:0,g});x.n++}
   const top=Object.entries(dv).sort((a,b)=>b[1].n-a[1].n).slice(0,5);
     const devs=s=>new Set(G.filter(g=>g.dev&&g.me===s).map(g=>g.dev.k)).size,dw=devs('w'),db_=devs('b'),nDev=G.filter(g=>g.dev).length;
@@ -1206,7 +1222,7 @@ async function sbInit(){
 sbInit();
 
 // ---------- what's new ----------
-const NEWS=[{"id": "ck-2026-12-18", "date": "2026-12-18", "en": ["<b>The Caro-Kann Trainer is here.</b> Drill the main lines of 1.e4 c6 from thousands of master positions, replay 200 master games, play Stockfish from any position, and fetch your own Lichess and Chess.com games."], "es": ["<b>Llega el Entrenador de la Caro-Kann.</b> Practica las líneas principales de 1.e4 c6 con miles de posiciones de maestros, repasa 200 partidas de maestros, juega contra Stockfish desde cualquier posición y trae tus partidas de Lichess y Chess.com."]}];
+const NEWS=[{"id": "ck-2026-12-18b", "date": "2026-12-18", "en": ["<b>Drill from here</b> in Plans & traps: practise a lesson's line straight away.", "The home screen now fits any window without scrolling, the screen stays awake while you train, and the app icon shows how many positions are due.", "Keyboard: R retries a drill line and S shows the answer."], "es": ["<b>Practicar desde aquí</b> en Planes y trampas: practica la línea de una lección enseguida.", "La pantalla de inicio cabe en cualquier ventana sin desplazarse, la pantalla no se apaga mientras entrenas y el icono de la app muestra cuántas posiciones tocan.", "Teclado: R repite una línea de práctica y S muestra la respuesta."]}, {"id": "ck-2026-12-18", "date": "2026-12-18", "en": ["<b>The Caro-Kann Trainer is here.</b> Drill the main lines of 1.e4 c6 from thousands of master positions, replay 200 master games, play Stockfish from any position, and fetch your own Lichess and Chess.com games."], "es": ["<b>Llega el Entrenador de la Caro-Kann.</b> Practica las líneas principales de 1.e4 c6 con miles de posiciones de maestros, repasa 200 partidas de maestros, juega contra Stockfish desde cualquier posición y trae tus partidas de Lichess y Chess.com."]}];
 function newsShow(){const L=LANG==='es'?'es':'en';
   $('#newsBody').innerHTML=NEWS.map(n=>'<h3>'+new Date(n.date+'T12:00').toLocaleDateString(LANG,{day:'numeric',month:'long',year:'numeric'})+'</h3><ul>'+n[L].map(x=>'<li>'+x+'</li>').join('')+'</ul>').join('');
   $('#newsBack').hidden=false;$('#newsOk').focus();S.newsSeen=NEWS[0].id;saveLocal()}
@@ -1219,6 +1235,10 @@ if(S.newsSeen!==NEWS[0].id){if(Object.keys(S.cards).length||S.rec.w+S.rec.d+S.re
 
 // ---------- home ----------
 function gambitKey(){let p=new Pos();for(const u of ['e2e4','c7c6'])p=p.playUci(u);return p.key()}
+function homeFit(){ // shrink the home screen in steps until nothing needs scrolling
+  const b=document.body;b.classList.remove('fit1','fit2','fit3');if(cur!=='home')return;
+  for(const c of ['fit1','fit2','fit3']){if(document.scrollingElement.scrollHeight<=innerHeight+1)break;b.classList.add(c)}}
+addEventListener('resize',()=>{clearTimeout(homeFit.t);homeFit.t=setTimeout(homeFit,120)});
 function renderHome(){
   if(!ROOT)return;
   const side=tr(S.side==='w'?'White':'Black'),other=tr(S.side==='w'?'Black':'White');
@@ -1232,7 +1252,7 @@ function renderHome(){
   const oc=S.side==='w'?'b':'w',odue=Object.entries(S.cards).filter(([k,c])=>T[k]&&T[k].fen.split(' ')[1]===oc&&c.due<=now).length;
   $('#hSideTxt').textContent=tr('Learning as {0}',side);$('#hSideSub').textContent=odue?tr('{0} of {1} positions · {2} due as {3}, tap to switch',learned,tg.length,odue,other):tr('{0} of {1} positions · tap to learn {2} instead',learned,tg.length,other);
   $('#drillBar').style.width=(tg.length?100*learned/tg.length:0)+'%';
-  $('#drillStat').textContent=S.drillFrom&&T[S.drillFrom]&&T[S.drillFrom].name?ON(T[S.drillFrom].name.split(':')[0]):tr('Pick a line');
+  $('#drillStat').textContent=S.drillFrom&&T[S.drillFrom]&&T[S.drillFrom].name?ON(lineOf(T[S.drillFrom].name)):tr('Pick a line');
   let nm='';if(S.xPath){let q=new Pos();try{for(const u of S.xPath){q=q.playUci(u);const t=T[q.key()];if(t&&t.name)nm=t.name}}catch(e){}}
   $('#exploreStat').textContent=nm?ON(nm).split(': ').pop().trim():tr('{0} positions',Object.keys(T).length.toLocaleString(LANG));
   const games=S.rec.w+S.rec.d+S.rec.l;$('#playStat').textContent=games?tr('{0}W {1}D {2}L',S.rec.w,S.rec.d,S.rec.l)+' · '+lvT(S.level).replace(/ \(.*/,''):lvT(S.level).replace(/ \(.*/,'');
@@ -1242,6 +1262,8 @@ function renderHome(){
   if(g)$('#hResumeTxt').textContent=tr('{0} vs Stockfish {1}',tr(g.me==='w'?'White':'Black'),lvT(g.level).replace(/ \(.*/,''))+' · …'+sL(lineText(g.path).split(' ').slice(-3).join(' '));
   $('#hSound').innerHTML=S.sound?ICON_SOUND:ICON_MUTE;
   $('#offTxt').textContent=!navigator.onLine?tr('Offline · everything still works'):(navigator.serviceWorker&&navigator.serviceWorker.controller)?tr('Ready to play offline'):'';
+  homeFit();
+  try{if(navigator.setAppBadge){if(due)navigator.setAppBadge(due);else navigator.clearAppBadge()}}catch(e){}
 }
 window.addEventListener('online',renderHome);window.addEventListener('offline',renderHome);
 const ICON_SOUND=$('#hSound').innerHTML,ICON_MUTE=`<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>`;
