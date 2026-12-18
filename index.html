@@ -6,7 +6,16 @@
 <title>Caro-Kann Trainer</title>
 <meta name="description" content="Master the Caro-Kann Defence: every main line from the Lichess masters database, Stockfish evaluations, spaced-repetition drills, famous master games and typical plans.">
 <meta name="theme-color" content="#16241a">
-<meta name="build" content="2026-12-18.5">
+<meta name="build" content="2026-12-18.6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Caro-Kann Trainer: master 1.e4 c6">
+<meta property="og:description" content="Free chess opening trainer: drill the Caro-Kann from both sides with master games, Stockfish, lessons and your own Lichess and Chess.com games. Works offline.">
+<meta property="og:url" content="https://set0panda.github.io/CaroKannTrainer/">
+<meta property="og:image" content="https://set0panda.github.io/CaroKannTrainer/icons/ck-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Caro-Kann Trainer logo: a black pawn on a shield">
+<meta name="twitter:card" content="summary">
 <link rel="apple-touch-icon" href="icons/ck-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
@@ -245,6 +254,9 @@ body.home.fit2 .playBtn{min-height:50px!important;font-size:26px!important}
 body.home.fit2 .row{padding:5px 12px!important}
 body.home.fit3 .tiles .tile em{display:none}
 body.home.fit3 .tile{min-height:0!important;padding-top:6px!important;padding-bottom:6px!important}
+.chiplbl{flex-basis:100%;font-size:12.5px;font-weight:700;color:var(--mute);margin:4px 0 -2px}
+:focus-visible{outline:3px solid #f2b632;outline-offset:2px}
+.board :focus-visible{outline-offset:-3px}
 </style>
 </head>
 <body>
@@ -441,9 +453,9 @@ d.textContent=(/^es/i.test(navigator.language||'')?'La app no pudo arrancar en e
 window.addEventListener('error',function(e){if(!window.QG_OK&&e.message)window.QG_ERR(e.message)});
 window.addEventListener('load',function(){setTimeout(function(){if(!window.QG_OK)window.QG_ERR('startup did not finish')},4000)});
 </script>
-<script src="config.js?b=2026-12-18.5"></script>
+<script src="config.js?b=2026-12-18.6"></script>
 <script src="js/chess.js"></script>
-<script src="js/es.js?b=2026-12-18.5"></script>
+<script src="js/es.js?b=2026-12-18.6"></script>
 <script>
 'use strict';
 const {Pos,START,sq,name,uci}=Chess;
@@ -853,7 +865,10 @@ const LESSONS=[
 const pb=Board('#pBoard','#pArrows',{});let P={l:0,i:0,pos:[],sans:[],moves:[]};
 function pOpen(l){
   P.l=l;S.read[l]=1;save();const L=LESSONS[l];P.moves=L.m.split(' ');P.pos=[new Pos()];P.sans=[];for(const u of P.moves){const p=P.pos[P.pos.length-1],m=p.uciMove(u);P.sans.push(p.san(m));P.pos.push(p.push(m))}
-  $('#pChips').innerHTML=LESSONS.map((x,i)=>`<button class="chip${i===l?' on':''}" data-i="${i}">${esc(tr(x.t).replace(/^(Trap|Trampa): (.)/,(m,a,c)=>'⚠ '+c.toUpperCase()))}</button>`).join('');chipShow('#pChips');
+  { // plans first, then the traps under their own small heading (their titles drop the "Trap:" prefix)
+    const isTrap=x=>/^Trap: /.test(x.t),chip=(x,i)=>`<button class="chip${i===l?' on':''}" data-i="${i}">${esc(tr(x.t).replace(/^(Trap|Trampa): (.)/,(m,a,c)=>c.toUpperCase()))}</button>`;
+    const plans=LESSONS.map((x,i)=>isTrap(x)?'':chip(x,i)).join(''),traps=LESSONS.map((x,i)=>isTrap(x)?chip(x,i):'').join('');
+    $('#pChips').innerHTML=plans+(traps?'<span class="chiplbl">'+tr('Traps')+'</span>'+traps:'')}chipShow('#pChips');
   $('#pChips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>pOpen(+b.dataset.i));
   $('#pTitle').textContent=tr(L.t);$('#pText').innerHTML=L.p.map(x=>`<p>${esc(tr(x))}</p>`).join('');pb.flip(S.side==='b');pAt(P.moves.length);
 }
@@ -1222,7 +1237,7 @@ async function sbInit(){
 sbInit();
 
 // ---------- what's new ----------
-const NEWS=[{"id": "ck-2026-12-18b", "date": "2026-12-18", "en": ["<b>Drill from here</b> in Plans & traps: practise a lesson's line straight away.", "The home screen now fits any window without scrolling, the screen stays awake while you train, and the app icon shows how many positions are due.", "Keyboard: R retries a drill line and S shows the answer."], "es": ["<b>Practicar desde aquí</b> en Planes y trampas: practica la línea de una lección enseguida.", "La pantalla de inicio cabe en cualquier ventana sin desplazarse, la pantalla no se apaga mientras entrenas y el icono de la app muestra cuántas posiciones tocan.", "Teclado: R repite una línea de práctica y S muestra la respuesta."]}, {"id": "ck-2026-12-18", "date": "2026-12-18", "en": ["<b>The Caro-Kann Trainer is here.</b> Drill the main lines of 1.e4 c6 from thousands of master positions, replay 200 master games, play Stockfish from any position, and fetch your own Lichess and Chess.com games."], "es": ["<b>Llega el Entrenador de la Caro-Kann.</b> Practica las líneas principales de 1.e4 c6 con miles de posiciones de maestros, repasa 200 partidas de maestros, juega contra Stockfish desde cualquier posición y trae tus partidas de Lichess y Chess.com."]}];
+const NEWS=[{"id": "ck-2026-12-18c", "date": "2026-12-18", "en": ["Plans & traps now lists the traps under their own Traps heading.", "Sharing a link to the app now shows a preview card with its name and logo.", "Using a keyboard? The selected button now has a clear gold outline."], "es": ["Planes y trampas ahora agrupa las trampas bajo su propio título, Trampas.", "Al compartir un enlace a la app ahora aparece una tarjeta con su nombre y logo.", "¿Usas teclado? El botón seleccionado tiene ahora un contorno dorado bien visible."]},{"id": "ck-2026-12-18b", "date": "2026-12-18", "en": ["<b>Drill from here</b> in Plans & traps: practise a lesson's line straight away.", "The home screen now fits any window without scrolling, the screen stays awake while you train, and the app icon shows how many positions are due.", "Keyboard: R retries a drill line and S shows the answer."], "es": ["<b>Practicar desde aquí</b> en Planes y trampas: practica la línea de una lección enseguida.", "La pantalla de inicio cabe en cualquier ventana sin desplazarse, la pantalla no se apaga mientras entrenas y el icono de la app muestra cuántas posiciones tocan.", "Teclado: R repite una línea de práctica y S muestra la respuesta."]}, {"id": "ck-2026-12-18", "date": "2026-12-18", "en": ["<b>The Caro-Kann Trainer is here.</b> Drill the main lines of 1.e4 c6 from thousands of master positions, replay 200 master games, play Stockfish from any position, and fetch your own Lichess and Chess.com games."], "es": ["<b>Llega el Entrenador de la Caro-Kann.</b> Practica las líneas principales de 1.e4 c6 con miles de posiciones de maestros, repasa 200 partidas de maestros, juega contra Stockfish desde cualquier posición y trae tus partidas de Lichess y Chess.com."]}];
 function newsShow(){const L=LANG==='es'?'es':'en';
   $('#newsBody').innerHTML=NEWS.map(n=>'<h3>'+new Date(n.date+'T12:00').toLocaleDateString(LANG,{day:'numeric',month:'long',year:'numeric'})+'</h3><ul>'+n[L].map(x=>'<li>'+x+'</li>').join('')+'</ul>').join('');
   $('#newsBack').hidden=false;$('#newsOk').focus();S.newsSeen=NEWS[0].id;saveLocal()}

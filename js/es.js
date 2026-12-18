@@ -246,6 +246,7 @@ const ES={
 "Play again":"Jugar otra vez","Again":"Otra",
 "Explore from here":"Explorar desde aquí","Play Stockfish from here":"Jugar contra Stockfish desde aquí",
 // lessons
+"Traps":"Trampas",
 "Why 1...c6?":"¿Por qué 1...c6?",
 "1...c6 prepares ...d5, attacking e4 with a pawn that is defended. Unlike the French (1...e6), the c8 bishop is not shut in: it can come out to f5 or g4 before Black plays ...e6.":"1...c6 prepara ...d5, atacando e4 con un peón defendido. A diferencia de la Francesa (1...e6), el alfil de c8 no queda encerrado: puede salir a f5 o g4 antes de que las negras jueguen ...e6.",
 "The price is time and a little space. Black aims for a sound pawn structure and a good endgame, and counterattacks later with ...c5 or ...e5.":"El precio es tiempo y algo de espacio. Las negras buscan una estructura de peones sana y un buen final, y contraatacan más tarde con ...c5 o ...e5.",
