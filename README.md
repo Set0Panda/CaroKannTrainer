@@ -17,7 +17,8 @@ table (`ck_progress`). To turn it on, in that project:
 1. SQL Editor: run `supabase/schema.sql` from this repo.
 2. Authentication -> URL Configuration: add `https://set0panda.github.io/CaroKannTrainer/` to Redirect URLs.
 
-**Data:** `tools/build.py` downloads the positions and games from Lichess (`py -3 tools/build.py 4000 200`). Positions
-without a stored evaluation are worked out with Stockfish on the device.
+**Data:** `tools/build.py` downloads the positions and games from Lichess (`py -3 tools/build.py 4000 200`). Lichess
+rate-limited its cloud evaluations, so the positions were evaluated with the app's own Stockfish 19 instead,
+run in headless Chrome at depth 20; only a few positions are left for the app to work out on the device.
 
 Licence GPL-3.0 (Stockfish). Sounds: Lichess SFX set by Enigmahack (AGPLv3+). Fonts: Archivo and Inter (OFL).

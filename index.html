@@ -6,7 +6,7 @@
 <title>Caro-Kann Trainer</title>
 <meta name="description" content="Master the Caro-Kann Defence: every main line from the Lichess masters database, Stockfish evaluations, spaced-repetition drills, famous master games and typical plans.">
 <meta name="theme-color" content="#16241a">
-<meta name="build" content="2026-12-18.8">
+<meta name="build" content="2026-12-18.9">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Caro-Kann Trainer: master 1.e4 c6">
 <meta property="og:description" content="Free chess opening trainer: drill the Caro-Kann from both sides with master games, Stockfish, lessons and your own Lichess and Chess.com games. Works offline.">
@@ -453,9 +453,9 @@ d.textContent=(/^es/i.test(navigator.language||'')?'La app no pudo arrancar en e
 window.addEventListener('error',function(e){if(!window.QG_OK&&e.message)window.QG_ERR(e.message)});
 window.addEventListener('load',function(){setTimeout(function(){if(!window.QG_OK)window.QG_ERR('startup did not finish')},4000)});
 </script>
-<script src="config.js?b=2026-12-18.8"></script>
+<script src="config.js?b=2026-12-18.9"></script>
 <script src="js/chess.js"></script>
-<script src="js/es.js?b=2026-12-18.8"></script>
+<script src="js/es.js?b=2026-12-18.9"></script>
 <script>
 'use strict';
 const {Pos,START,sq,name,uci}=Chess;
@@ -1239,7 +1239,7 @@ async function sbInit(){
 sbInit();
 
 // ---------- what's new ----------
-const NEWS=[{"id": "ck-2026-12-18c", "date": "2026-12-18", "en": ["Plans & traps now lists the traps under their own Traps heading.", "Sharing a link to the app now shows a preview card with its name and logo.", "Using a keyboard? The selected button now has a clear gold outline."], "es": ["Planes y trampas ahora agrupa las trampas bajo su propio título, Trampas.", "Al compartir un enlace a la app ahora aparece una tarjeta con su nombre y logo.", "¿Usas teclado? El botón seleccionado tiene ahora un contorno dorado bien visible."]},{"id": "ck-2026-12-18b", "date": "2026-12-18", "en": ["<b>Drill from here</b> in Plans & traps: practise a lesson's line straight away.", "The home screen now fits any window without scrolling, the screen stays awake while you train, and the app icon shows how many positions are due.", "Keyboard: R retries a drill line and S shows the answer."], "es": ["<b>Practicar desde aquí</b> en Planes y trampas: practica la línea de una lección enseguida.", "La pantalla de inicio cabe en cualquier ventana sin desplazarse, la pantalla no se apaga mientras entrenas y el icono de la app muestra cuántas posiciones tocan.", "Teclado: R repite una línea de práctica y S muestra la respuesta."]}, {"id": "ck-2026-12-18", "date": "2026-12-18", "en": ["<b>The Caro-Kann Trainer is here.</b> Drill the main lines of 1.e4 c6 from thousands of master positions, replay 200 master games, play Stockfish from any position, and fetch your own Lichess and Chess.com games."], "es": ["<b>Llega el Entrenador de la Caro-Kann.</b> Practica las líneas principales de 1.e4 c6 con miles de posiciones de maestros, repasa 200 partidas de maestros, juega contra Stockfish desde cualquier posición y trae tus partidas de Lichess y Chess.com."]}];
+const NEWS=[{"id": "ck-2026-12-18e", "date": "2026-12-18", "en": ["Stockfish evaluations are now stored for almost every position, so Explore shows the evaluation and best move straight away instead of thinking first.", "The drill now skips master moves Stockfish rates clearly worse in more positions."], "es": ["Ahora hay evaluaciones de Stockfish guardadas para casi todas las posiciones, así que Explorar muestra la evaluación y la mejor jugada al instante, sin tener que pensar primero.", "La práctica ahora descarta en más posiciones las jugadas de maestros que Stockfish considera claramente peores."]}, {"id": "ck-2026-12-18c", "date": "2026-12-18", "en": ["Plans & traps now lists the traps under their own Traps heading.", "Sharing a link to the app now shows a preview card with its name and logo.", "Using a keyboard? The selected button now has a clear gold outline."], "es": ["Planes y trampas ahora agrupa las trampas bajo su propio título, Trampas.", "Al compartir un enlace a la app ahora aparece una tarjeta con su nombre y logo.", "¿Usas teclado? El botón seleccionado tiene ahora un contorno dorado bien visible."]},{"id": "ck-2026-12-18b", "date": "2026-12-18", "en": ["<b>Drill from here</b> in Plans & traps: practise a lesson's line straight away.", "The home screen now fits any window without scrolling, the screen stays awake while you train, and the app icon shows how many positions are due.", "Keyboard: R retries a drill line and S shows the answer."], "es": ["<b>Practicar desde aquí</b> en Planes y trampas: practica la línea de una lección enseguida.", "La pantalla de inicio cabe en cualquier ventana sin desplazarse, la pantalla no se apaga mientras entrenas y el icono de la app muestra cuántas posiciones tocan.", "Teclado: R repite una línea de práctica y S muestra la respuesta."]}, {"id": "ck-2026-12-18", "date": "2026-12-18", "en": ["<b>The Caro-Kann Trainer is here.</b> Drill the main lines of 1.e4 c6 from thousands of master positions, replay 200 master games, play Stockfish from any position, and fetch your own Lichess and Chess.com games."], "es": ["<b>Llega el Entrenador de la Caro-Kann.</b> Practica las líneas principales de 1.e4 c6 con miles de posiciones de maestros, repasa 200 partidas de maestros, juega contra Stockfish desde cualquier posición y trae tus partidas de Lichess y Chess.com."]}];
 function newsShow(){const L=LANG==='es'?'es':'en';
   $('#newsBody').innerHTML=NEWS.map(n=>'<h3>'+new Date(n.date+'T12:00').toLocaleDateString(LANG,{day:'numeric',month:'long',year:'numeric'})+'</h3><ul>'+n[L].map(x=>'<li>'+x+'</li>').join('')+'</ul>').join('');
   $('#newsBack').hidden=false;$('#newsOk').focus();S.newsSeen=NEWS[0].id;saveLocal()}
